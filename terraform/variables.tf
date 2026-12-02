@@ -39,3 +39,9 @@ variable "retention_days" {
   type        = number
   default     = 365
 }
+
+variable "purelymail_ownership_proof" {
+  description = "Purelymail 도메인 소유권 증명 값 (purelymail_ownership_proof=... 전체). 비우면 메일 레코드를 만들지 않습니다."
+  type        = string
+  default     = ""
+}
