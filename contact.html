@@ -15,11 +15,12 @@
   <div class="rv"><h2 class="sec-tit" style="font-size:28px">연락처</h2>
     <ul class="ci" style="margin-top:24px"><li><b>대표전화</b>031-677-2005</li><li><b>이메일</b>unitop@unitopenc.com</li><li><b>본사</b>경기도 안성시 양성면 덕봉서원로559-11, D동</li><li><b>연구소</b>경기도 안양시 동안구 관양동 954-1 평촌디지털엠파이어 12층 1216호</li></ul></div>
   <form class="form rv" id="inquiry">
-    <div><label>회사/성명 *</label><input required placeholder="홍길동 / (주)OO"></div>
-    <div><label>연락처 *</label><input required type="tel" placeholder="010-0000-0000"></div>
-    <div><label>이메일 *</label><input required type="email" placeholder="example@email.com"></div>
-    <div><label>문의 제품</label><select><option>그레이팅·측구덮개</option><option>맨홀뚜껑</option><option>가로수보호판</option><option>집수정덮개</option><option>모듈러 주택</option><option>기타·R&amp;D 컨설팅</option></select></div>
-    <div class="full"><label>문의 내용 *</label><textarea required placeholder="제품 종류, 수량, 규격, 희망 색상, 납품 일정 등을 작성해 주세요."></textarea></div>
+    <div><label>성명 *</label><input required name="name" placeholder="홍길동"></div>
+    <div><label>회사명 <span style="font-weight:400;color:var(--gray)">(선택)</span></label><input name="company" placeholder="(주)OO"></div>
+    <div><label>연락처 *</label><input required name="phone" type="tel" placeholder="010-0000-0000"></div>
+    <div><label>이메일 *</label><input required name="email" type="email" placeholder="example@email.com"></div>
+    <div class="full"><label>문의 제품 <span style="font-weight:400;color:var(--gray)">(선택)</span></label><select name="product"><option value="">선택하세요</option><option>그레이팅·측구덮개</option><option>맨홀뚜껑</option><option>가로수보호판</option><option>집수정덮개</option><option>모듈러 주택</option><option>기타·R&amp;D 컨설팅</option></select></div>
+    <div class="full"><label>문의 내용 <span style="font-weight:400;color:var(--gray)">(선택)</span></label><textarea name="message" placeholder="제품 종류, 수량, 규격, 희망 색상, 납품 일정 등을 작성해 주세요."></textarea></div>
     <label class="agree full"><input type="checkbox" required> 개인정보 수집 및 이용에 동의합니다.</label>
     <div class="full"><button class="btn solid" type="submit">문의 접수</button></div>
   </form>
