@@ -255,3 +255,18 @@ section.sec { padding: 100px 0; }
 .colors { margin-top: 40px; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); } .colors img { width: 100%; }
 @media (max-width:1024px){ .pat{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:760px){ .pat{grid-template-columns:1fr} .kv div{grid-template-columns:90px 1fr} .hero-prod{position:absolute !important;right:-30px;bottom:20px;width:200px;height:200px !important;margin:0} .tbl{font-size:12px} .tbl th,.tbl td{padding:10px 6px} }
+
+/* 선택 카드: 텍스트 영역과 이미지 영역을 분리해 겹치지 않게 */
+.choice-card h3 { max-width: 62%; word-break: keep-all; }
+.choice-card img { height: 170px; right: 28px; bottom: 50%; transform: translateY(50%); }
+.choice-card img.photo { width: 190px; height: auto; aspect-ratio: 1076 / 757; object-fit: contain; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.3); right: 32px; }
+@media (max-width: 1024px) { .choice-card h3 { max-width: 64%; } .choice-card img { height: 130px; } .choice-card img.photo { width: 150px; height: auto; right: 24px; } }
+@media (max-width: 760px) {
+  .choice-card { padding-bottom: 190px; }
+  .choice-card h3 { max-width: 100%; }
+  .choice-card img { height: 130px; right: 24px; bottom: 20px; transform: none; }
+  .choice-card img.photo { width: 150px; height: auto; right: 24px; bottom: 24px; }
+}
+
+/* 대표 제품 슬라이더: 카드가 왼쪽 텍스트 영역으로 넘어가지 않도록 슬라이드 영역 안에서만 보이게 */
+.biz-view { min-width: 0; overflow: hidden; padding: 30px 0 50px; margin: -30px 0 -50px; }

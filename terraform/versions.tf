@@ -6,6 +6,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 5.0"
     }
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.0"
+    }
   }
 
   # 초기에는 로컬 state를 사용합니다. (terraform.tfstate 는 git 에 올리지 않습니다)

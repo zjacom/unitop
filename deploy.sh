@@ -8,6 +8,6 @@ BUCKET=$(terraform -chdir=terraform output -raw bucket_name)
 DIST=$(terraform -chdir=terraform output -raw cloudfront_distribution_id)
 
 aws s3 sync . "s3://$BUCKET" --profile "$PROFILE" --delete \
-  --exclude "*" --include "*.html" --include "assets/*"
+  --exclude "*" --include "*.html" --include "assets/*" --include "admin/*"
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" --profile "$PROFILE" >/dev/null
 echo "배포 완료: $(terraform -chdir=terraform output -raw site_url)"

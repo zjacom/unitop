@@ -11,7 +11,7 @@ const COMPANY = {
   hq: "경기도 안성시 양성면 덕봉서원로559-11, D동",
   lab: "경기도 안양시 동안구 관양동 954-1 평촌디지털엠파이어 12층 1216호",
   tel: "031-677-2005",
-  mail: "unitop@unitopenc.com",
+  mail: "unitop@unitopenc.co.kr",
 };
 
 const page = document.body.dataset.page || "home";
@@ -94,12 +94,21 @@ document.querySelectorAll(".chips[data-filter]").forEach((chips) => {
   });
 });
 
-/* contact form (front-end only demo) */
+/* contact form → /api/inquiries */
 const form = document.getElementById("inquiry");
-if (form) form.addEventListener("submit", (e) => {
+if (form) form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  alert("문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.\n(데모: 실제 전송은 서버 연동 후 동작합니다)");
-  form.reset();
+  const btn = form.querySelector("button[type=submit]");
+  const data = Object.fromEntries(new FormData(form).entries());
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/inquiries", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "failed");
+    alert("문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.");
+    form.reset();
+  } catch (err) {
+    alert((err.message && err.message !== "failed" ? err.message + "\n" : "") + "접수에 실패했습니다. 잠시 후 다시 시도하시거나 전화로 문의해 주세요.");
+  } finally { btn.disabled = false; }
 });
 
 /* counters */

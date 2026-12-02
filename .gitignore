@@ -7,3 +7,6 @@
 *.tfvars
 !*.tfvars.example
 crash.log
+terraform/.build/
+__pycache__/
+*.pyc

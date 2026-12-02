@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>문의 관리 | 유니탑이앤씨</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+  body { background: var(--bg); }
+  .bar { background: #fff; border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .bar img { height: 34px; }
+  .bar b { font-size: 16px; }
+  .bar button { font-size: 13px; color: var(--gray); padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: #fff; }
+  .bar button:hover { color: var(--blue-b); border-color: var(--blue-b); }
+  main.wrap { padding: 32px 0 80px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
+  .card { background: #fff; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; }
+  /* 목록·상세는 높이를 고정하고 안에서만 스크롤 → 내용이 길어져도 아래 영역이 밀리지 않는다 */
+  .pane { height: 560px; display: flex; flex-direction: column; }
+  .pane h2 { flex: none; }
+  .pane .list, .pane #detail { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .detail .actions { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 14px 20px; }
+  .detail dl { padding-bottom: 12px; }
+  @media (max-width: 860px) { .pane { height: 420px; } }
+  .card h2 { font-size: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .tabs2 { display: flex; gap: 6px; } .tabs2 button { font-size: 12px; padding: 5px 12px; border-radius: 99px; background: var(--bg); color: var(--gray); }
+  .tabs2 button.on { background: var(--blue-b); color: #fff; }
+  .list button.row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; width: 100%; text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--line); background: #fff; }
+  .list button.row:hover, .list button.row.sel { background: var(--sky); }
+  .list .nm { font-weight: 700; font-size: 14px; } .list .dt { font-size: 12px; color: var(--gray); grid-row: 2; }
+  .list .msg { font-size: 12px; color: var(--gray); grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; align-self: center; }
+  .badge.new { background: #fff1d6; color: #b36b00; } .badge.done { background: #e4f6ea; color: #1f7a3a; }
+  .empty { padding: 50px 20px; text-align: center; color: var(--gray); font-size: 14px; }
+  .detail dl { padding: 8px 20px 20px; } .detail dt { font-size: 12px; font-weight: 700; color: var(--blue); margin-top: 16px; }
+  .detail dd { font-size: 15px; margin-top: 4px; white-space: pre-wrap; word-break: break-word; }
+  .actions { display: flex; gap: 8px; padding: 0 20px 20px; }
+  .actions button { padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: #fff; }
+  .actions .ok { background: var(--blue-b); border-color: var(--blue-b); color: #fff; } .actions .del:hover { color: #d33; border-color: #d33; }
+  .note { padding: 14px 20px 0; font-size: 13px; color: var(--gray); line-height: 1.7; }
+  .rrow { display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .rrow span.em { flex: 1; word-break: break-all; } .rrow button { font-size: 12px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; background: #fff; } .rrow button:hover { color: #d33; border-color: #d33; }
+  .badge.active { background: #e4f6ea; color: #1f7a3a; } .badge.pending { background: #fff1d6; color: #b36b00; }
+  .addrow { display: flex; gap: 8px; padding: 16px 20px 20px; } .addrow input { flex: 1; padding: 11px 14px; border: 1px solid #d5dbe8; border-radius: 12px; font: inherit; font-size: 14px; }
+  .addrow button { padding: 0 20px; border-radius: 99px; background: var(--blue-b); color: #fff; font-weight: 600; font-size: 13px; }
+  #gate { position: fixed; inset: 0; display: none; place-items: center; background: var(--bg); z-index: 20; }
+  .gate-card { width: min(360px, calc(100% - 40px)); background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 36px 28px; box-shadow: var(--shadow); text-align: center; }
+  .gate-card img { height: 38px; margin: 0 auto 18px; } .gate-card h1 { font-size: 18px; margin-bottom: 20px; }
+  .gate-card input { width: 100%; padding: 14px 16px; border: 1px solid #d5dbe8; border-radius: 12px; font: inherit; font-size: 15px; }
+  .gate-card input:focus { outline: 0; border-color: var(--blue-b); box-shadow: 0 0 0 4px rgba(26,109,255,.12); }
+  .gate-card button { width: 100%; margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--blue-b); color: #fff; font-weight: 700; font-size: 15px; } .gate-card button:disabled { opacity: .6; }
+  #loginErr { min-height: 20px; margin-top: 12px; font-size: 13px; color: #d33; }
+  #msg { position: fixed; inset: 0; display: none; place-items: center; background: var(--bg); z-index: 10; text-align: center; color: var(--gray); }
+  @media (max-width: 860px) { main.wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="msg" style="display:grid">확인 중…</div>
+<div id="gate"><form id="loginForm" class="gate-card">
+  <img src="../assets/img/logo.png" alt="UNITOP">
+  <h1>관리자 로그인</h1>
+  <input type="password" id="pw" placeholder="비밀번호" autocomplete="current-password" required autofocus>
+  <button type="submit" id="loginBtn">로그인</button>
+  <p id="loginErr" role="alert"></p>
+</form></div>
+<header class="bar"><div class="wrap">
+  <div style="display:flex;align-items:center;gap:14px"><img src="../assets/img/logo.png" alt="UNITOP"><b>문의 관리</b></div>
+  <button id="logout">로그아웃</button>
+</div></header>
+<main class="wrap">
+  <section class="card pane">
+    <h2><span>문의 목록 <small id="count" style="color:var(--gray);font-weight:500"></small></span>
+      <span class="tabs2" id="filter"><button data-f="all" class="on">전체</button><button data-f="new">새 문의</button><button data-f="done">처리완료</button></span></h2>
+    <div class="list" id="list"></div>
+  </section>
+  <section class="card detail pane">
+    <h2>상세 내용</h2>
+    <div id="detail"><div class="empty">왼쪽에서 문의를 선택하세요.</div></div>
+  </section>
+  <section class="card" style="grid-column:1/-1">
+    <h2>알림 받을 이메일</h2>
+    <p class="note">새 문의가 오면 아래 주소로 "새 문의가 있습니다 + 이 페이지 링크"만 전송됩니다. 문의 내용은 메일에 포함되지 않습니다.<br>주소를 추가하면 해당 메일로 <b>구독 확인 메일</b>이 가며, 수신자가 링크를 눌러야 알림이 시작됩니다.</p>
+    <div id="recips"></div>
+    <form id="addRecip" class="addrow"><input type="email" id="newEmail" placeholder="알림 받을 이메일 주소" required maxlength="120"><button class="ok" type="submit">추가</button></form>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const store = { get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} }, del: (k) => { try { sessionStorage.removeItem(k); } catch {} } };
+  let items = [], filter = "all", selected = null, started = false;
+
+  function showGate(msg) {
+    store.del("tok");
+    $("msg").style.display = "none"; $("gate").style.display = "grid";
+    $("loginErr").textContent = msg || ""; $("pw").value = ""; $("pw").focus();
+  }
+  async function api(path, opts = {}) {
+    const r = await fetch("/api/admin" + path, { ...opts, headers: { ...(opts.headers || {}), authorization: "Bearer " + (store.get("tok") || ""), "content-type": "application/json" } });
+    if (r.status === 401) { showGate("로그인이 만료되었습니다. 다시 로그인해 주세요."); throw new Error("auth"); }
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(data.error || "api " + r.status); e.status = r.status; throw e; }
+    return data;
+  }
+  async function start() {
+    items = (await api("/inquiries")).items;
+    $("gate").style.display = "none"; $("msg").style.display = "none";
+    renderList(); renderDetail();
+    loadRecips().catch(() => {});
+  }
+  const fmt = (s) => (s || "").replace("T", " ").slice(0, 16);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+  function renderList() {
+    const list = $("list"); list.replaceChildren();
+    const shown = items.filter((i) => filter === "all" || i.status === filter);
+    $("count").textContent = `(${shown.length})`;
+    if (!shown.length) { list.append(el("div", "empty", "문의가 없습니다.")); return; }
+    shown.forEach((i) => {
+      const b = el("button", "row" + (selected === i.id ? " sel" : ""));
+      b.append(el("span", "nm", i.name + (i.company ? ` · ${i.company}` : "")), el("span", "badge " + i.status, i.status === "new" ? "새 문의" : "처리완료"),
+        el("span", "dt", fmt(i.created_at)), el("span", "msg", i.message || i.product || "(내용 없음)"));
+      b.onclick = () => { selected = i.id; renderList(); renderDetail(); };
+      list.append(b);
+    });
+  }
+  function renderDetail() {
+    const box = $("detail"); box.replaceChildren();
+    const i = items.find((x) => x.id === selected);
+    if (!i) { box.append(el("div", "empty", "왼쪽에서 문의를 선택하세요.")); return; }
+    const dl = el("dl");
+    [["접수일시", fmt(i.created_at)], ["성명", i.name], ["회사명", i.company || "-"], ["연락처", i.phone], ["이메일", i.email], ["문의 제품", i.product || "-"], ["문의 내용", i.message || "-"]]
+      .forEach(([k, v]) => dl.append(el("dt", "", k), el("dd", "", v)));
+    const act = el("div", "actions");
+    const ok = el("button", "ok", i.status === "new" ? "처리완료로 표시" : "새 문의로 되돌리기");
+    ok.onclick = async () => { await api("/inquiries/" + i.id, { method: "PATCH", body: JSON.stringify({ status: i.status === "new" ? "done" : "new" }) }); i.status = i.status === "new" ? "done" : "new"; renderList(); renderDetail(); };
+    const del = el("button", "del", "삭제");
+    del.onclick = async () => { if (!confirm("이 문의를 삭제합니다. 되돌릴 수 없습니다.")) return; await api("/inquiries/" + i.id, { method: "DELETE" }); items = items.filter((x) => x.id !== i.id); selected = null; renderList(); renderDetail(); };
+    act.append(ok, del);
+    box.append(dl, act);
+  }
+
+  async function loadRecips() {
+    const box = $("recips"); box.replaceChildren();
+    const { items: rs } = await api("/recipients");
+    if (!rs.length) { box.append(el("div", "empty", "알림 받을 이메일이 없습니다. 아래에서 추가하세요.")); return; }
+    rs.forEach((r) => {
+      const row = el("div", "rrow");
+      const del = el("button", "", "삭제");
+      del.onclick = async () => {
+        if (!confirm(r.email + " 주소로의 알림을 중단합니다.")) return;
+        try { await api("/recipients?email=" + encodeURIComponent(r.email), { method: "DELETE" }); await loadRecips(); }
+        catch (e) { if (e.message !== "auth") alert(r.status === "pending" ? "아직 확인 전인 주소입니다. 수신자가 확인하지 않으면 며칠 뒤 자동으로 사라집니다." : "삭제하지 못했습니다."); }
+      };
+      row.append(el("span", "em", r.email), el("span", "badge " + r.status, r.status === "active" ? "수신 중" : "확인 대기"), del);
+      box.append(row);
+    });
+  }
+  $("addRecip").onsubmit = async (e) => {
+    e.preventDefault();
+    const input = $("newEmail");
+    try {
+      await api("/recipients", { method: "POST", body: JSON.stringify({ email: input.value }) });
+      alert(input.value + " 로 구독 확인 메일을 보냈습니다. 수신자가 메일의 링크를 눌러야 알림이 시작됩니다.");
+      input.value = ""; await loadRecips();
+    } catch (err) { if (err.message !== "auth") alert("추가하지 못했습니다. 이메일 형식을 확인해 주세요."); }
+  };
+
+  $("filter").onclick =(e) => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; document.querySelectorAll("#filter button").forEach((x) => x.classList.toggle("on", x === b)); renderList(); };
+  $("logout").onclick = () => showGate("");
+  $("loginForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = $("loginBtn"); btn.disabled = true; $("loginErr").textContent = "";
+    try {
+      const r = await fetch("/api/admin/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: $("pw").value }) });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) { $("loginErr").textContent = data.error || "로그인하지 못했습니다."; $("pw").value = ""; return; }
+      store.set("tok", data.token); $("pw").value = "";
+      await start();
+    } catch { $("loginErr").textContent = "로그인하지 못했습니다. 잠시 후 다시 시도해 주세요."; }
+    finally { btn.disabled = false; }
+  };
+
+  (async () => {
+    if (!store.get("tok")) return showGate("");
+    try { await start(); } catch (e) { if (e.message !== "auth") showGate("불러오지 못했습니다. 다시 로그인해 주세요."); }
+  })();
+})();
+</script>
+</body>
+</html>

@@ -33,3 +33,9 @@ variable "include_www" {
   type        = bool
   default     = true
 }
+
+variable "retention_days" {
+  description = "문의 보관 기간(일). 지나면 DynamoDB TTL 로 자동 삭제됩니다. 개인정보처리방침의 보유기간과 맞추세요."
+  type        = number
+  default     = 365
+}
