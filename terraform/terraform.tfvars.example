@@ -1,0 +1,9 @@
+# cp terraform.tfvars.example terraform.tfvars  후 수정 (terraform.tfvars 는 git 에서 제외됩니다)
+aws_profile = "unitop"
+region      = "ap-northeast-2"
+
+# 도메인이 정해지면 입력하세요. 비워두면 *.cloudfront.net 주소로만 열립니다.
+domain_name = ""
+# create_hosted_zone = true
+# hosted_zone_id     = ""
+# include_www        = true
