@@ -6,10 +6,10 @@ set -euo pipefail
 PROFILE="${AWS_PROFILE:-unitop}"
 NAME="/unitop/admin-password"
 
-read -rsp "새 관리자 비밀번호 (12자 이상): " PW; echo
+read -rsp "새 관리자 비밀번호 (8자 이상): " PW; echo
 read -rsp "한 번 더 입력: " PW2; echo
 [ "$PW" = "$PW2" ] || { echo "두 비밀번호가 다릅니다." >&2; exit 1; }
-[ "${#PW}" -ge 12 ] || { echo "12자 이상이어야 합니다." >&2; exit 1; }
+[ "${#PW}" -ge 8 ] || { echo "8자 이상이어야 합니다." >&2; exit 1; }
 
 TMP=$(mktemp); chmod 600 "$TMP"; trap 'rm -f "$TMP"' EXIT
 PW="$PW" NAME="$NAME" python3 -I - > "$TMP" <<'PY'

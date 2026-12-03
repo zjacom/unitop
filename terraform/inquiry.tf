@@ -58,7 +58,8 @@ data "archive_file" "submit" {
 
 data "archive_file" "admin" {
   type        = "zip"
-  source_file = "${path.module}/lambda/admin.py"
+  source_dir  = "${path.module}/lambda/admin"
+  excludes    = ["__pycache__"]
   output_path = "${path.module}/.build/admin.zip"
 }
 
